@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز أردوينو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e5df;--pn:#f1eee9;--ink:#101010;--tx:#4a4742;--mut:#6f6b64;--ln:#c9c4ba;--red:#d9291c;--ph:#ddd8cf}
+:root[data-theme=dark]{--bg:#121212;--pn:#1a1a1a;--ink:#f1eee9;--tx:#c9c5bd;--mut:#9a958d;--ln:#333;--red:#ee3a2c;--ph:#262626}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:300;line-height:1.85;transition:background .3s,color .3s}
+h1,h2,h3,h4,b,summary{color:var(--ink)}
+a{color:inherit}
+.frame{max-width:1320px;margin:0 auto;background:var(--pn);border-inline:1px solid var(--ln);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.frame>main{flex:1}
+
+/* ---- nav ---- */
+nav{display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid var(--ln);font-size:.86rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .logo{font-weight:900;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-inline-end:auto;padding:12px 0;flex:none;padding-inline-end:20px}
+nav a.l{flex:none;padding:14px 12px;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}
+nav a.l:hover{color:var(--red)}nav a.l.on{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+#theme{flex:none;background:var(--ink);color:var(--pn);border:0;padding:4px 14px;font:inherit;font-size:.78rem;cursor:pointer;margin-inline-start:10px}
+
+/* ---- shared ---- */
+.vh{padding:32px 24px 22px;border-bottom:1px solid var(--ln)}
+.vh h2{font-weight:900;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.25;margin:0}
+.vh p{margin:6px 0 0;max-width:640px;color:var(--mut)}
+.blk{padding:26px 24px}
+.blk>h3{margin:0 0 14px;font-size:1.1rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-inline-end:-1px;align-content:start}
+.grid>*{min-width:0;border-bottom:1px solid var(--ln);border-inline-end:1px solid var(--ln)}
+.btn,.btn2{display:block;text-align:center;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid var(--red)}
+.btn{background:var(--red);color:#fff}.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--pn)}
+.btn2{background:transparent;color:var(--red)}.btn2:hover{background:var(--red);color:#fff}
+.row{display:flex;gap:8px;padding:0 20px 18px}.row>*{flex:1}
+.fam{font-size:.78rem;color:var(--mut)}
+.ltr{direction:ltr;unicode-bidi:plaintext;text-align:start}
+
+/* ---- hero / home ---- */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:440px;border-bottom:1px solid var(--ln);overflow:hidden}
+.hero h1{font-weight:900;font-size:clamp(2.5rem,7vw,5.6rem);line-height:1.1;margin:0;padding:44px 24px 0;position:relative;z-index:2}
+.hero h1 span{display:block;overflow:hidden}.hero h1 i{display:block;font-style:normal;animation:up .9s cubic-bezier(.2,.8,.2,1) both}.hero h1 span:nth-child(2) i{animation-delay:.15s}
+@keyframes up{from{transform:translateY(110%)}}
+.hero p{padding:0 24px;max-width:440px;color:var(--mut);position:relative;z-index:2;margin:14px 0 0}
+.cta{display:inline-block;margin:14px 24px 40px;background:var(--red);color:#fff;padding:9px 26px;text-decoration:none;font-weight:600;font-size:.9rem;position:relative;z-index:2}
+.art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.art:before{content:"";position:absolute;width:min(380px,86%);aspect-ratio:1;border-radius:50%;background:var(--red);animation:pop 1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.art svg{position:relative;width:86%;max-width:440px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}
+.stats div{padding:18px 24px;border-inline-start:1px solid var(--ln)}.stats div:first-child{border:0}
+.stats b{display:block;font-size:2.2rem;font-weight:900;line-height:1.2}.stats small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-inline-end:-1px}
+.tile{display:flex;flex-direction:column;gap:2px;padding:22px 24px;border-bottom:1px solid var(--ln);border-inline-end:1px solid var(--ln);text-decoration:none;min-width:0}
+.tile b{font-size:1.25rem;font-weight:800}.tile span{color:var(--mut);font-size:.88rem}.tile em{font-style:normal;color:var(--red);font-size:.8rem;font-weight:600;margin-top:6px}
+.tile:hover{background:var(--bg)}
+
+/* ---- boards ---- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:18px;border-inline-end:1px solid var(--ln)}
+.side input,.f input,.f textarea{width:100%;padding:8px 12px;background:transparent;border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:.85rem}
+.side h4{margin:16px 0 4px;font-size:.78rem;font-weight:600;color:var(--red)}
+.side .chip{display:flex;justify-content:space-between;width:100%;border:0;border-inline-start:3px solid transparent;background:none;color:var(--tx);padding:2px 12px;font:inherit;font-weight:300;font-size:.88rem;cursor:pointer;text-align:start}
+.side .chip em{font-style:normal;color:var(--mut);font-size:.78rem}.side .chip:hover{background:var(--bg)}
+.side .chip.on{border-inline-start-color:var(--red);background:var(--bg);font-weight:600;color:var(--ink)}
+#cnt{font-size:.8rem;color:var(--mut);margin-top:12px}
+.card{display:flex;flex-direction:column;background:var(--pn)}
+.ph{background:var(--ph);height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph svg{height:70px;max-width:80%;transition:transform .5s}.card:hover .ph svg{transform:scale(1.06)}
+.bd{padding:14px 20px 8px;flex:1}.bd h3{margin:0;font-weight:800;font-size:1.12rem;line-height:1.5}
+.bd p{font-size:.88rem;line-height:1.85;margin:6px 0 4px}
+.tg{display:flex;gap:6px;margin:8px 0}.tg span{font-size:.72rem;padding:0 10px;border:1px solid var(--ln)}.tg .y{background:var(--ink);color:var(--pn);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}td{padding:3px 0;border-bottom:1px solid var(--ln);vertical-align:top}td:last-child{text-align:left;direction:ltr;color:var(--tx)}
+
+/* ---- courses ---- */
+.vc .th{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--ph);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc .th svg{position:relative;width:54px;height:54px}
+.vc .th.pl{background:var(--red)}
+.tag{font-size:.7rem;border:1px solid var(--ln);padding:0 8px;color:var(--mut)}
+.vc .bd p{min-height:0}
+.f{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:0 24px 26px}
+.f button{padding:0 22px}.f .full{grid-column:1/-1}
+.del{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:.75rem;padding:0 20px 14px;text-align:start}.del:hover{color:var(--red)}
+
+/* ---- code section ---- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.two>div{padding:26px 24px;min-width:0}.two>div+div{border-inline-start:1px solid var(--ln)}
+.two h3{margin:0 0 8px;font-weight:800;font-size:1.1rem}
+.two p{margin:0 0 10px}
+.code{direction:ltr;text-align:left;background:#222b2d;color:#f0d8c3;font:13px/1.7 "JetBrains Mono",Consolas,"Courier New",monospace;overflow:auto;padding:14px 0;counter-reset:l;tab-size:2}
+.code .l{display:block;position:relative;padding:0 20px 0 54px;white-space:pre;min-height:1.7em}
+.code .l:before{counter-increment:l;content:counter(l);position:absolute;left:0;width:38px;text-align:right;color:#5f7679;user-select:none}
+.code .cm{color:#8aa8ab;font-style:italic}.code .st{color:#f2b58a}.code .pp{color:#d4a24a}.code .nu{color:#7fd1bf}.code .kw{color:#ee6a73;font-weight:600}.code .co{color:#6cc9b6}.code .fn{color:#f0a830}
+.cmd td:first-child{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.78rem;color:var(--ink);white-space:nowrap;padding-inline-end:14px;width:1%}
+.cmd td:last-child{direction:rtl;text-align:start}
+.road{list-style:none;margin:0;padding:6px 24px 30px;counter-reset:s}
+.road li{position:relative;padding:4px 54px 22px 0;border-inline-start:0;min-width:0}
+.road li:before{counter-increment:s;content:counter(s);position:absolute;right:0;top:4px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;font-size:.95rem}
+.road li:after{content:"";position:absolute;right:16px;top:42px;bottom:4px;width:2px;background:var(--ln)}
+.road li:last-child:after{display:none}
+.road h4{margin:0;font-size:1.05rem;font-weight:800;line-height:1.6}
+.road p{margin:2px 0 4px;font-size:.9rem}
+.road small{display:block;color:var(--mut)}.road small b{color:var(--red);font-weight:600}
+.road a{color:var(--red)}
+ul.pts{margin:0;padding:0 18px 0 0}ul.pts li{margin:0 0 4px}
+
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--ln);font-size:.78rem;color:var(--mut)}
+
+
+.note{margin:0 0 12px;padding:8px 14px;border-inline-start:3px solid var(--red);background:var(--bg);font-size:.88rem}
+.annw{overflow-x:auto}
+table.ann{width:100%;border-collapse:collapse;font-size:.86rem}
+.ann td{padding:0;border-bottom:1px solid var(--ln);vertical-align:middle}
+.ann td:first-child{direction:ltr;text-align:left;background:#222b2d;color:#f0d8c3;width:46%;border-bottom-color:#33403f}
+.ann td:first-child code{display:block;font:13px/1.9 "JetBrains Mono",Consolas,"Courier New",monospace;white-space:pre;padding:0 16px;color:inherit}
+.ann td:last-child{direction:rtl;text-align:start;padding:4px 16px;line-height:1.8;color:var(--tx)}
+.ann .cm{color:#8aa8ab;font-style:italic}.ann .st{color:#f2b58a}.ann .pp{color:#d4a24a}.ann .nu{color:#7fd1bf}.ann .kw{color:#ee6a73;font-weight:600}.ann .co{color:#6cc9b6}.ann .fn{color:#f0a830}
+.chk>div{padding:18px 24px}.chk h4{margin:0 0 6px;font-size:1rem;font-weight:800}
+table.err td:first-child{white-space:normal;width:34%}
+.annw table.cmd td{padding-block:7px}
+.cmd td:first-child{padding-inline-end:20px}
+code.ltr{font-family:Consolas,"Courier New",monospace;font-size:.85em;background:var(--bg);color:var(--ink);padding:0 5px}
+.dbody{overflow:auto;flex:1;min-height:0}
+dialog .code{overflow:visible}
+.xp{padding:16px 22px 22px;border-top:1px solid var(--ln)}.xp h4{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--red)}
+.xp ul{margin:0;padding:0 18px 0 0}.xp li{margin:0 0 6px;font-size:.9rem;line-height:1.85}
+@media(max-width:700px){.cmd tr{display:block;padding:8px 0;border-bottom:1px solid var(--ln)}.cmd td{display:block;width:auto!important;border:0!important;padding:0!important}.cmd td:first-child{white-space:pre-wrap;word-break:break-word;margin-bottom:3px;color:var(--red);font-weight:600}.cmd td:last-child{line-height:1.8}table.cmd{border-collapse:separate}.ann tr{display:block;border-bottom:1px solid var(--ln)}.ann td{display:block;width:auto!important;border:0}.ann td:first-child{overflow-x:auto}.ann td:last-child{padding:6px 16px}}
+/* ---- dialogs ---- */
+dialog{border:1px solid var(--ln);background:var(--pn);color:var(--ink);padding:0;width:min(900px,94vw);max-height:92vh;overflow:hidden;font-family:inherit}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(10,15,16,.6)}
+.dh{padding:14px 22px;border-bottom:1px solid var(--ln);display:flex;gap:16px;align-items:flex-start}.dh>div{flex:1;min-width:0}.dh h3{margin:0;font-size:1.2rem;font-weight:800;direction:ltr;text-align:right}
+.dh p{margin:2px 0 0;font-size:.86rem;color:var(--mut);line-height:1.7}.dh p b{color:var(--red);font-weight:600}
+.dh button,.dbar button{background:none;border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:.8rem;padding:3px 14px;cursor:pointer}
+.dh button:hover,.dbar button:hover{background:var(--ink);color:var(--pn)}
+.dbar{display:flex;justify-content:space-between;align-items:center;padding:8px 22px;background:#1b2224;color:#8aa8ab;font-size:.78rem;direction:ltr}
+.dbar .t{display:flex;gap:6px;direction:rtl}.dbar .t span{padding:0 10px;border:1px solid #415052}
+dialog .code{font-size:13.5px}
+#vd{width:min(960px,96vw)}#vd .fr{aspect-ratio:16/9;background:#000}#vd iframe{width:100%;height:100%;border:0;display:block}
+.vfoot{padding:10px 22px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:.82rem}
+
+/* ---- responsive ---- */
+@media(max-width:900px){
+ .hero,.two{grid-template-columns:1fr}.two>div+div{border-inline-start:0;border-top:1px solid var(--ln)}
+ .stats{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}
+ .shell{grid-template-columns:1fr}.side{position:static;max-height:none;border:0;border-bottom:1px solid var(--ln)}
+ dialog:not(#vd){width:100vw;max-height:100vh;height:100vh}dialog:not(#vd) .code{flex:1}
+ .f{grid-template-columns:1fr}.f button{padding:8px}
+}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}.grid{grid-template-columns:minmax(0,1fr)}.vh,.blk{padding-inline:16px}.hero h1{padding-inline:16px}.hero p{padding-inline:16px}.cta{margin-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="frame">
+<nav>
+ <a class="logo" href="#home">مركز أردوينو</a>
+ <a class="l" href="#home">الرئيسية</a><a class="l" href="#courses">الكورسات</a><a class="l" href="#sites">مواقع مهمة</a><a class="l" href="#boards">البوردات</a><a class="l" href="#projects">المشاريع</a><a class="l" href="#code">الكود</a>
+ <button id="theme">وضع ليلي</button>
+</nav>
+<main>
+
+<!-- الرئيسية -->
+<section data-view="home">
+ <div class="hero"><div><h1><span><i>كل اللي محتاجه</i></span><span><i>لأردوينو</i></span></h1><p>كورسات يوتيوب، مواقع مهمة، شرح لكل بورد مع كود جاهز، مشاريع للتجربة، وخريطة طريق للمبتدئ.</p><a class="cta" href="#code">ابدأ من الصفر</a></div><div class="art" id="hero"></div></div>
+ <div class="stats"><div><b id="n1"></b><small>بورد مشروح</small></div><div><b id="n2"></b><small>بدون واي فاي أو بلوتوث</small></div><div><b id="n3"></b><small>مع واي فاي</small></div><div><b id="n4"></b><small>مع بلوتوث</small></div></div>
+ <div class="tiles">
+  <a class="tile" href="#courses"><b>الكورسات</b><span>قوائم تشغيل وفيديوهات يوتيوب</span><em id="t1"></em></a>
+  <a class="tile" href="#sites"><b>مواقع مهمة</b><span>المحاكي والتحميل والتوثيق الرسمي</span><em id="t2"></em></a>
+  <a class="tile" href="#boards"><b>البوردات</b><span>المواصفات والـ pins ومثال كود لكل بورد</span><em id="t3"></em></a>
+  <a class="tile" href="#projects"><b>المشاريع</b><span>أمثلة جاهزة وروابط للتجربة</span><em id="t4"></em></a>
+  <a class="tile" href="#code"><b>الكود</b><span>شرح مبسط للمبتدئ وRoadmap للتعلم</span><em>9 مراحل</em></a>
+ </div>
+</section>
+
+<!-- الكورسات -->
+<section data-view="courses" hidden>
+ <div class="vh"><h2>الكورسات</h2><p>قوائم التشغيل والفيديوهات. كل بطاقة تفتح الرابط على يوتيوب مباشرة.</p></div>
+ <div class="blk" id="hPl"><h3>قوائم التشغيل</h3></div>
+ <div class="grid vc" id="gPl"></div>
+ <div class="blk"><h3>فيديوهات وروابط</h3></div>
+ <div class="grid vc" id="gVid"></div>
+ </section>
+
+<!-- المواقع -->
+<section data-view="sites" hidden>
+ <div class="vh"><h2>مواقع مهمة</h2><p>الأدوات والمراجع اللي هترجع لها كل ما تشتغل على مشروع.</p></div>
+ <div class="grid" id="gSites"></div>
+</section>
+
+<!-- البوردات -->
+<section data-view="boards" hidden>
+ <div class="vh"><h2>البوردات</h2><p>شرح لكل بورد: وظيفته، عدد الـ pins وأنواعها، استخداماته، ومثال كود جاهز. الـ pins الرقمية للقراءة والكتابة، وPWM لتحكم تدريجي في السطوع أو السرعة، والتناظرية لقراءة حساسات متغيرة.</p></div>
+ <div class="shell"><aside class="side"><input id="q" placeholder="ابحث باسم البورد أو المعالج"><div id="chips"></div><div id="cnt"></div></aside><div class="grid" id="grid"></div></div>
+</section>
+
+<!-- المشاريع -->
+<section data-view="projects" hidden>
+ <div class="vh"><h2>المشاريع</h2><p>أمثلة مشاريع بالشرح والتوصيلات والكود.</p></div>
+ <div class="grid" id="gProj"></div>
+ </section>
+
+<!-- الكود -->
+<section data-view="code" hidden>
+ <div class="vh"><h2>الكود</h2><p>شرح مبسط لمبتدئ في أردوينو: يعني إيه برنامج، إزاي تقرأه سطر سطر، النصايح اللي تتأكد منها قبل ما تشغل أي حاجة، وبعدها خريطة طريق للتعلم.</p></div>
+
+ <div class="two">
+  <div>
+   <h3>أردوينو إيه؟</h3>
+   <p>أردوينو بورد صغير فيه معالج بتبرمجه من الكمبيوتر بلغة C++ مبسطة. بتوصل بيه <b>مدخلات</b> (أزرار وحساسات) و<b>مخرجات</b> (LED وموتورات وشاشات)، والكود هو اللي بيقرر: لما المدخل ده يحصل، شغّل المخرج ده.</p>
+   <p>البرنامج اسمه <span class="ltr"><b>sketch</b></span> وبتكتبه وترفعه على البورد من برنامج <span class="ltr"><b>Arduino IDE</b></span>. أي sketch لازم فيه دالتين:</p>
+   <ul class="pts"><li><span class="ltr"><b>setup()</b></span> بتشتغل مرة واحدة أول ما البورد يتشغل أو تضغط Reset. فيها تجهيز الـ pins وبدء الاتصالات.</li><li><span class="ltr"><b>loop()</b></span> بتتكرر بدون توقف. فيها الشغل الأساسي: قراءة وقرار وتنفيذ.</li></ul>
+  </div>
+  <div>
+   <h3>أنواع الـ pins</h3>
+   <p>كل بورد فيه صفوف من الـ pins. معرفة نوع كل pin بتحدد تستخدمه في إيه:</p>
+   <ul class="pts">
+    <li><b>Digital:</b> حالتين بس، HIGH (جهد) أو LOW (صفر). للأزرار وLED والمرحل.</li>
+    <li><b>Analog Input (A0, A1...):</b> بتقرأ قيمة متغيرة من حساس، من 0 لـ 1023 على Uno.</li>
+    <li><b>PWM (عليها علامة ~):</b> بتحاكي جهد متغير بقيمة 0 إلى 255. لسطوع LED أو سرعة موتور.</li>
+    <li><b>Communication:</b> UART (TX/RX) وI2C (SDA/SCL) وSPI (MOSI/MISO/SCK) لتوصيل الشاشات والمديولات.</li>
+    <li><b>Power:</b> 5V و3.3V وGND (الأرضي) وVIN.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="blk" style="border-top:1px solid var(--ln)"><h3>المثال الأول: Blink (شرح سطر بسطر)</h3>
+  <p style="margin:0 0 12px">يشغل ويطفي الـ LED المدمج في البورد كل ثانية. مش محتاج توصيل أي حاجة، وتقدر تجربه في Wokwi.</p>
+  <div class="annw"><table class="ann" id="a1"></table></div>
+ </div>
+
+ <div class="blk" style="border-top:1px solid var(--ln)"><h3>المثال الثاني: زر يشغل LED</h3>
+  <p class="note"><b>التوصيل:</b> الزر بين pin 2 والـ GND. الـ LED على pin 8 ومعاه مقاومة 220 أوم على التوالي، والرجل القصيرة للـ LED ناحية GND.</p>
+  <div class="annw"><table class="ann" id="a2"></table></div>
+ </div>
+
+ <div class="blk" style="border-top:1px solid var(--ln)"><h3>المثال الثالث: مقاومة متغيرة تتحكم في السطوع</h3>
+  <p class="note"><b>التوصيل:</b> الرجل الوسطى للمقاومة المتغيرة على A0، والرجلين الجانبيتين على 5V والـ GND. الـ LED مع مقاومة على pin 9 (فيها ~ على Uno).</p>
+  <div class="annw"><table class="ann" id="a3"></table></div>
+ </div>
+
+ <div class="blk" style="border-top:1px solid var(--ln)"><h3>أساسيات اللغة</h3>
+  <div class="annw"><table class="cmd">
+   <tr><td>int n = 5;</td><td>متغير يخزن رقم صحيح. أنواع تانية: <span class="ltr">float</span> للعشري، <span class="ltr">bool</span> لقيمة true/false، <span class="ltr">String</span> للنص.</td></tr>
+   <tr><td>const int LED = 8;</td><td>ثابت لا يتغير. بنستخدمه كاسم للـ pin عشان لو غيرته تغيره في مكان واحد.</td></tr>
+   <tr><td>if (x &gt; 5) { } else { }</td><td>تنفذ كود لو الشرط صح، وغير كده تنفذ else.</td></tr>
+   <tr><td>for (int i=0; i&lt;5; i++)</td><td>تكرر كود عدد محدد من المرات.</td></tr>
+   <tr><td>while (شرط) { }</td><td>تكرر الكود طول ما الشرط صح.</td></tr>
+   <tr><td>void blink() { }</td><td>دالة من تأليفك، تكتب كود مرة وتناديها باسمها كل ما تحتاجه.</td></tr>
+   <tr><td>// تعليق</td><td>سطر البورد بيتجاهله. للشرح لنفسك.</td></tr>
+   <tr><td
