@@ -1,0 +1,63 @@
+{
+  "courses": [
+    {
+      "title": "Arduino Course - Arabic",
+      "url": "https://youtube.com/playlist?list=PLa4kqtM7SuFwpY8omRT32RK8kw1hDIGJ3",
+      "desc": "كورس أردوينو كامل بالعربي في قائمة تشغيل واحدة."
+    },
+    {"title":"Arduino Programming Workshop in 90 mins ",
+    "url":"https://youtu.be/BLrHTHUjPuw?si=QX3gHpSj9t04253b"}
+    ,
+    {
+      "title": "Every Arduino Board Explained",
+      "url": "https://youtu.be/IXvgJGcw804",
+      "desc": "شرح كل بوردات أردوينو والفرق بينها. مناسب قبل ما تختار بورد."
+    },
+    {
+      "title": "Wokwi Simulator Tutorial",
+      "url": "https://youtu.be/JyMMrtaJWOg",
+      "desc": "شرح محاكي Wokwi، بالعربي والإنجليزي."
+    },
+    {
+      "title": "Wokwi Simulator Tutorial",
+      "url": "https://youtu.be/RGoMiGHoFhs",
+      "desc": "شرح محاكي Wokwi، بالعربي والإنجليزي."
+    }
+  ],
+  "sites": [
+    {
+      "title": "Wokwi",
+      "url": "https://wokwi.com/",
+      "desc": "محاكي أونلاين لأردوينو وESP32. تجرب الدايرة والكود في المتصفح من غير قطع حقيقية."
+    },
+    {
+      "title": "Arduino IDE",
+      "url": "https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE",
+      "desc": "تحميل وتثبيت Arduino IDE على ويندوز وماك ولينكس."
+    },
+    {
+      "title": "Arduino Project Hub",
+      "url": "https://projecthub.arduino.cc/",
+      "desc": "مشاريع جاهزة من المجتمع بالشرح والتوصيلات والكود."
+    },
+    {
+      "title": "Arduino Docs",
+      "url": "https://docs.arduino.cc/",
+      "desc": "التوثيق الرسمي: البوردات والمكتبات والدروس."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Firefighting Robot",
+      "url": "https://projecthub.arduino.cc/ruturaj1234/firefighting-robot-3934b3",
+      "desc": "روبوت إطفاء: حساسات لهب وموتورات ومضخة. مثال جيد لمشروع يجمع عدة حساسات ومخرجات.",
+      "tag": "Project Hub"
+    },{"title":"FireFighing Robot 2" , "url":"https://quartzcomponents.com/blogs/electronics-projects/fire-fighting-robot-using-arduino?srsltid=AY6E962aNTzM2DH9VyhpgJeTdOMRw0aakHP1vb86RXRF-CZ8BzzJxilp","desc":"مثال لمشروع آخر موضح بالمكونات و التوصيل"},
+    {
+      "title": "Arduino Project Hub",
+      "url": "https://projecthub.arduino.cc/",
+      "desc": "ابحث عن مشاريع حسب البورد أو الحساس اللي معاك.",
+      "tag": "مجموعة مشاريع"
+    }
+  ]
+}
